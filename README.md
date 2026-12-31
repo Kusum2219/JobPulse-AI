@@ -58,6 +58,19 @@ uvicorn app.main:app --reload
 
 The backend requires trained model artifacts and processed data at the paths specified in its configuration. These assets are not included in this source repository. The current backend was developed in Google Colab; portable local asset setup is pending.
 
+## ML Models and Datasets
+
+The trained models and required processed datasets are hosted on Hugging Face:
+
+[JobPulse AI — ML Artifacts](https://huggingface.co/Kusum2219/JobPulse-AI-Artifacts)
+
+Download the required artifacts:
+
+```bash
+pip install huggingface_hub
+python download_artifacts.py
+```
+
 ## API Documentation
 
 When the backend is running, open `http://localhost:8000/docs` for interactive Swagger documentation.
