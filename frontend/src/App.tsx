@@ -82,14 +82,29 @@ function App() {
     }
 
     if (demandResult.status === "fulfilled") {
-      setSkillDemand(demandResult.value.data.skills);
-    } else {
-      setSkillDemand([]);
-      setDemandError(true);
-    }
+  const response = demandResult.value.data;
+
+  console.log("Historical demand response:", response);
+
+  const demandData = Array.isArray(response)
+    ? response
+    : response?.skills ?? [];
+
+  setSkillDemand(
+    Array.isArray(demandData) ? demandData : []
+  );
+
+  setDemandError(!Array.isArray(demandData) || demandData.length === 0);
+} else {
+  console.error("Historical demand API failed:", demandResult.reason);
+  setSkillDemand([]);
+  setDemandError(true);
+}
 
     if (careersResult.status === "fulfilled") {
-      setCareers(careersResult.value.data.careers);
+      const careerData = careersResult.value.data.careers;
+
+setCareers(Array.isArray(careerData) ? careerData : []);
     }
 
     setLoading(false);
