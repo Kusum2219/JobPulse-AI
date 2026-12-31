@@ -52,8 +52,9 @@ JobPulse-AI/
 
 ### Prerequisites
 
-- Python
-- Node.js and npm
+- Python 3.10–3.13 (Python 3.13 recommended)
+- Node.js 20.19+ or 22.12+
+- npm
 - Git (optional when downloading the ZIP)
 
 ### 1. Download the repository
@@ -88,6 +89,10 @@ python download_artifacts.py
 Required missing artifacts will be downloaded from the project's public Hugging Face model repository. Existing files will be skipped.
 
 Artifacts repository: [JobPulse AI Artifacts](https://huggingface.co/Kusum2219/JobPulse-AI-Artifacts)
+
+The current GitHub repository already includes the required ML artifacts.
+
+The download script restores missing files from Hugging Face. An active internet connection is required when downloading missing artifacts.
 
 ### 4. Start the backend
 
