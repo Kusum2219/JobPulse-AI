@@ -1,94 +1,160 @@
+
 # JobPulse AI
 
-JobPulse AI is a full-stack career intelligence platform that analyzes job descriptions and skill requirements using machine learning.
+AI-powered career intelligence platform that helps users predict technical job roles, identify skill gaps, and explore historical job-market demand.
 
 ## Features
 
-- **Role Predictor:** Predicts an IT job role from a job description using TF-IDF and Logistic Regression.
-- **Skill Gap Analyzer:** Compares a user's skills against a selected career cluster and identifies missing skills.
-- **Historical Skill Demand:** Displays the most frequent skills in the analyzed job dataset.
+- **AI Role Predictor:** Predicts the most relevant technical role from a job description using machine learning.
+- **Skill Gap Analyzer:** Compares existing skills with career requirements and identifies learning priorities.
+- **Historical Skill Demand:** Displays frequently occurring technical skills in historical job postings.
+- **Career Exploration:** Explores technical career pathways represented in the dataset.
 
 ## Tech Stack
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS, Recharts |
-| Backend | FastAPI, Python |
-| Machine Learning | scikit-learn, pandas, NumPy, SciPy |
-| Data | Parquet, Google Colab |
+**Frontend**
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Axios
+- Lucide React
 
-## Machine Learning Pipeline
+**Backend**
+- Python
+- FastAPI
+- Scikit-learn
+- Pandas
+- NumPy
+- SciPy
 
-1. Clean and preprocess historical IT job postings.
-2. Extract technical skills using rule-based matching.
-3. Classify job roles using TF-IDF and Logistic Regression.
-4. Group skill profiles using clustering.
-5. Calculate skill gaps and historical demand.
-
-The role classifier achieved 74.09% accuracy on a held-out test set using automatically generated role labels. This is not an independently verified industry benchmark.
+**Machine Learning**
+- TF-IDF Vectorization
+- Logistic Regression
+- Skill Clustering
+- Skill Gap Analysis
 
 ## Project Structure
 
 ```text
 JobPulse-AI/
-├── frontend/
-├── backend/
-└── docs/
+├── backend/             # FastAPI backend
+├── frontend/            # React frontend
+├── data/                # Processed datasets
+├── ml_models/           # Machine learning artifacts
+├── forecasting/         # Historical skill demand data
+├── docs/                # Project documentation
+├── download_artifacts.py
+└── README.md
 ```
 
-## Local Setup
+## Local Installation
 
-### Frontend
+### Prerequisites
 
-```bash
+- Python
+- Node.js and npm
+- Git (optional when downloading the ZIP)
+
+### 1. Download the repository
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/Kusum2219/JobPulse-AI.git
+cd JobPulse-AI
+```
+
+Alternatively, download the ZIP from GitHub, extract it, and open the extracted folder in VS Code.
+
+### 2. Set up the backend
+
+Open a terminal in the project root:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+```
+
+### 3. Download machine learning artifacts
+
+From the project root, with the virtual environment activated:
+
+```powershell
+python download_artifacts.py
+```
+
+Required missing artifacts will be downloaded from the project's public Hugging Face model repository. Existing files will be skipped.
+
+Artifacts repository: [JobPulse AI Artifacts](https://huggingface.co/Kusum2219/JobPulse-AI-Artifacts)
+
+### 4. Start the backend
+
+```powershell
+cd backend
+python -m uvicorn app.main:app --reload
+```
+
+Backend URL: http://127.0.0.1:8000
+
+API documentation: http://127.0.0.1:8000/docs
+
+### 5. Start the frontend
+
+Open a second terminal in the project root:
+
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-Create `frontend/.env` using `.env.example` and set `VITE_API_URL` to your running backend URL.
+Open the local URL displayed in the terminal, typically:
 
-### Backend
+http://localhost:5173
 
-```bash
-cd backend
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
+Keep both terminals running while using the application.
 
-The backend requires trained model artifacts and processed data at the paths specified in its configuration. These assets are not included in this source repository. The current backend was developed in Google Colab; portable local asset setup is pending.
+## Dataset
 
-## ML Models and Datasets
+The project uses historical IT job postings from the [IT Job Dataset 2023–2025](https://huggingface.co/datasets/djinni89/it-job-dataset-2023-2025).
 
-The trained models and required processed datasets are hosted on Hugging Face:
+| Metric | Value |
+|---|---:|
+| Raw job postings | 27,665 |
+| Cleaned job postings | 18,678 |
+| Postings with recognized skills | 16,494 |
+| Tracked skills | 51 |
+| Skill clusters | 9 |
 
-[JobPulse AI — ML Artifacts](https://huggingface.co/Kusum2219/JobPulse-AI-Artifacts)
+## Machine Learning Performance
 
-Download the required artifacts:
+The role classification model uses TF-IDF features and Logistic Regression.
 
-```bash
-pip install huggingface_hub
-python download_artifacts.py
-```
+- Accuracy: 74.09%
+- Macro F1-score: 0.7325
+- Weighted F1-score: 0.7306
 
-## API Documentation
-
-When the backend is running, open `http://localhost:8000/docs` for interactive Swagger documentation.
-
-Core endpoints:
-
-- `POST /api/predict-role`
-- `POST /api/analyze-skill-gap`
-- `GET /api/historical-skill-demand`
-- `GET /api/dashboard-stats`
+These metrics are based on the project's generated role labels and should not be interpreted as independently verified classification performance.
 
 ## Limitations
 
-Historical job postings do not represent live vacancies or the entire job market. Skill readiness is an indicative score, not a hiring probability. The dataset has uneven temporal coverage.
+- Historical skill demand is not live job-market demand.
+- The dataset does not represent every geographic market or employer.
+- Predictions depend on the quality of the supplied job description.
+- Skill-gap results are decision-support estimates, not guarantees of employment.
 
 ## Future Improvements
 
-- Portable model artifact setup
-- Automated testing and CI
-- Production deployment
-- Improved role classification with independently verified labels
+- Live job-market data integration
+- Resume-based skill extraction
+- Improved role classification
+- Personalized learning recommendations
+- Cloud deployment
+
+## Author
+
+**Kusum Thakur**
+
+GitHub: [Kusum2219](https://github.com/Kusum2219)
